@@ -353,30 +353,30 @@ GlassSoft repo'sunda yapılacak değişiklikler (Sprint 6):
 
 ---
 
-### Sprint 1: Domain ve Veritabanı (5-7 gün)
+### Sprint 1: Domain ve Veritabanı (5-7 gün) ✅ Tamamlandı
 
-- [ ] S1.1 — Enum'ları oluştur (`LicenseType`, `LicenseStatus`, `LicenseAction`, `PortalUserRole`)
-- [ ] S1.2 — `Product` entity'si
-- [ ] S1.3 — `LicensePolicy` entity'si
-- [ ] S1.4 — `Feature` entity'si
-- [ ] S1.5 — `Customer` ve `CustomerContact` entity'leri
-- [ ] S1.6 — `Installation` entity'si
-- [ ] S1.7 — `License` entity'si
-- [ ] S1.8 — `Machine` entity'si
-- [ ] S1.9 — `LicenseHistory` entity'si
-- [ ] S1.10 — `ActivationLog` entity'si
-- [ ] S1.11 — `ApiKey` entity'si
-- [ ] S1.12 — `PortalUser` entity'si
-- [ ] S1.13 — `CustomerUser` entity'si
-- [ ] S1.14 — `RenewalRequest` entity'si
-- [ ] S1.15 — `BaseEntity` (Id, CreatedAt, UpdatedAt, IsDeleted)
-- [ ] S1.16 — `ApplicationDbContext` oluştur
-- [ ] S1.17 — Entity konfigürasyonları (OnModelCreating)
-- [ ] S1.18 — İlk migration oluştur
-- [ ] S1.19 — Seed data (GlassSoft ürünü, 5 policy, 8 modül, admin kullanıcı)
-- [ ] S1.20 — `dotnet build` ve migration doğrula
+- [x] S1.1 — Enum'ları oluştur (`LicenseType`, `LicenseStatus`, `LicenseAction`, `PortalUserRole`)
+- [x] S1.2 — `Product` entity'si
+- [x] S1.3 — `LicensePolicy` entity'si
+- [x] S1.4 — `Feature` entity'si
+- [x] S1.5 — `Customer` ve `CustomerContact` entity'leri
+- [x] S1.6 — `Installation` entity'si
+- [x] S1.7 — `License` entity'si
+- [x] S1.8 — `Machine` entity'si
+- [x] S1.9 — `LicenseHistory` entity'si
+- [x] S1.10 — `ActivationLog` entity'si
+- [x] S1.11 — `ApiKey` entity'si
+- [x] S1.12 — `PortalUser` entity'si
+- [x] S1.13 — `CustomerUser` entity'si
+- [x] S1.14 — `RenewalRequest` entity'si
+- [x] S1.15 — `BaseEntity` (Id, CreatedAt, UpdatedAt, IsDeleted)
+- [x] S1.16 — `ApplicationDbContext` oluştur
+- [x] S1.17 — Entity konfigürasyonları (OnModelCreating)
+- [x] S1.18 — İlk migration oluştur (`InitialCreate`)
+- [x] S1.19 — Seed data (GlassSoft ürünü, 5 policy, 8 modül) ✅ Admin kullanıcı Sprint 3'te eklenecek
+- [x] S1.20 — `dotnet build` başarılı (0 hata, 0 uyarı)
 
-**Doğrulama:** Migration oluşturulur, seed data çalışır, veritabanı şeması doğru.
+**Doğrulama:** ✅ Migration oluşturuldu, seed data eklendi, build başarılı.
 
 ---
 
@@ -501,7 +501,7 @@ GlassSoft repo'sunda yapılacak değişiklikler (Sprint 6):
 | Sprint | Adı | Durum | İlerleme |
 |--------|-----|-------|----------|
 | 0 | Proje Kurulumu | ✅ Tamamlandı | 12/12 |
-| 1 | Domain ve Veritabanı | 🔲 Başlamadı | 0/20 |
+| 1 | Domain ve Veritabanı | ✅ Tamamlandı | 20/20 |
 | 2 | Lisans Çekirdeği | 🔲 Başlamadı | 0/12 |
 | 3 | Admin Panel — Temel | 🔲 Başlamadı | 0/14 |
 | 4 | Admin Panel — İleri | 🔲 Başlamadı | 0/11 |

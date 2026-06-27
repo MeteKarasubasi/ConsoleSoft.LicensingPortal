@@ -1,0 +1,200 @@
+using LicensingPortal.Domain.Entities;
+using LicensingPortal.Domain.Enums;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+
+namespace LicensingPortal.Infrastructure.Data;
+
+public class ApplicationDbContext : IdentityDbContext<PortalUser>
+{
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
+
+    // Core
+    public DbSet<Product> Products => Set<Product>();
+    public DbSet<LicensePolicy> LicensePolicies => Set<LicensePolicy>();
+    public DbSet<Feature> Features => Set<Feature>();
+
+    // Customers
+    public DbSet<Customer> Customers => Set<Customer>();
+    public DbSet<CustomerContact> CustomerContacts => Set<CustomerContact>();
+    public DbSet<CustomerUser> CustomerUsers => Set<CustomerUser>();
+
+    // Installations & Licenses
+    public DbSet<Installation> Installations => Set<Installation>();
+    public DbSet<License> Licenses => Set<License>();
+    public DbSet<Machine> Machines => Set<Machine>();
+    public DbSet<LicenseHistory> LicenseHistories => Set<LicenseHistory>();
+    public DbSet<ActivationLog> ActivationLogs => Set<ActivationLog>();
+    public DbSet<RenewalRequest> RenewalRequests => Set<RenewalRequest>();
+
+    // Security
+    public DbSet<ApiKey> ApiKeys => Set<ApiKey>();
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+
+        // Identity table names
+        builder.Entity<PortalUser>(b => b.ToTable("PortalUsers"));
+
+        // Product
+        builder.Entity<Product>(b =>
+        {
+            b.HasIndex(p => p.Code).IsUnique();
+            b.Property(p => p.Code).HasMaxLength(50);
+            b.Property(p => p.Name).HasMaxLength(100);
+            b.HasData(
+                new Product
+                {
+                    Id = 1,
+                    Name = "GlassSoft",
+                    Code = "glassoft",
+                    Description = "Cam sektörüne özel ERP yazılımı",
+                    PublicKeyPem = "",
+                    IsActive = true
+                });
+        });
+
+        // LicensePolicy
+        builder.Entity<LicensePolicy>(b =>
+        {
+            b.HasIndex(p => new { p.ProductId, p.Name }).IsUnique();
+            b.Property(p => p.Name).HasMaxLength(100);
+            b.Property(p => p.AllowedFeaturesJson).HasColumnType("nvarchar(max)");
+            b.HasData(
+                new LicensePolicy { Id = 1, ProductId = 1, Name = "Annual-1Year", Type = LicenseType.Subscription, DefaultValidityDays = 365, AllowedFeaturesJson = "[]" },
+                new LicensePolicy { Id = 2, ProductId = 1, Name = "Annual-2Year", Type = LicenseType.Subscription, DefaultValidityDays = 730, AllowedFeaturesJson = "[]" },
+                new LicensePolicy { Id = 3, ProductId = 1, Name = "Annual-3Year", Type = LicenseType.Subscription, DefaultValidityDays = 1095, AllowedFeaturesJson = "[]" },
+                new LicensePolicy { Id = 4, ProductId = 1, Name = "Annual-4Year", Type = LicenseType.Subscription, DefaultValidityDays = 1460, AllowedFeaturesJson = "[]" },
+                new LicensePolicy { Id = 5, ProductId = 1, Name = "Annual-5Year", Type = LicenseType.Subscription, DefaultValidityDays = 1825, AllowedFeaturesJson = "[]" });
+        });
+
+        // Feature
+        builder.Entity<Feature>(b =>
+        {
+            b.HasIndex(f => new { f.ProductId, f.Code }).IsUnique();
+            b.Property(f => f.Code).HasMaxLength(50);
+            b.Property(f => f.Name).HasMaxLength(100);
+            b.HasData(
+                new Feature { Id = 1, ProductId = 1, Code = "Customers", Name = "Müşteriler" },
+                new Feature { Id = 2, ProductId = 1, Code = "Sales", Name = "Satış" },
+                new Feature { Id = 3, ProductId = 1, Code = "Inventory", Name = "Stok ve Ürünler" },
+                new Feature { Id = 4, ProductId = 1, Code = "Production", Name = "Üretim" },
+                new Feature { Id = 5, ProductId = 1, Code = "Purchasing", Name = "Satın Alma" },
+                new Feature { Id = 6, ProductId = 1, Code = "Accounting", Name = "Muhasebe" },
+                new Feature { Id = 7, ProductId = 1, Code = "Reports", Name = "Raporlar" },
+                new Feature { Id = 8, ProductId = 1, Code = "Administration", Name = "Yönetim" });
+        });
+
+        // Customer
+        builder.Entity<Customer>(b =>
+        {
+            b.HasIndex(c => c.TaxNumber).IsUnique();
+            b.Property(c => c.TaxNumber).HasMaxLength(50);
+            b.Property(c => c.Name).HasMaxLength(150);
+            b.Property(c => c.Email).HasMaxLength(100);
+            b.Property(c => c.Phone).HasMaxLength(30);
+            b.Property(c => c.City).HasMaxLength(50);
+            b.Property(c => c.Country).HasMaxLength(50);
+        });
+
+        // CustomerContact
+        builder.Entity<CustomerContact>(b =>
+        {
+            b.Property(c => c.Email).HasMaxLength(100);
+            b.Property(c => c.Phone).HasMaxLength(30);
+            b.Property(c => c.Title).HasMaxLength(50);
+        });
+
+        // CustomerUser
+        builder.Entity<CustomerUser>(b =>
+        {
+            b.HasIndex(c => c.Email).IsUnique();
+            b.Property(c => c.Email).HasMaxLength(100);
+            b.Property(c => c.FirstName).HasMaxLength(50);
+            b.Property(c => c.LastName).HasMaxLength(50);
+        });
+
+        // Installation
+        builder.Entity<Installation>(b =>
+        {
+            b.HasIndex(i => i.InstallationId).IsUnique();
+            b.Property(i => i.InstallationId).HasMaxLength(32);
+            b.Property(i => i.Name).HasMaxLength(100);
+            b.Property(i => i.Environment).HasMaxLength(20);
+            b.Property(i => i.HardwareFingerprint).HasMaxLength(64);
+            b.Property(i => i.IpAddress).HasMaxLength(45);
+        });
+
+        // License
+        builder.Entity<License>(b =>
+        {
+            b.HasIndex(l => l.LicenseKey).IsUnique();
+            b.Property(l => l.LicenseKey).HasMaxLength(50);
+            b.Property(l => l.ModulesJson).HasColumnType("nvarchar(max)");
+            b.Property(l => l.LicenseFileJson).HasColumnType("nvarchar(max)");
+            b.Property(l => l.Status).HasConversion<string>().HasMaxLength(20);
+            b.Property(l => l.Notes).HasMaxLength(500);
+        });
+
+        // Machine
+        builder.Entity<Machine>(b =>
+        {
+            b.HasIndex(m => new { m.LicenseId, m.Fingerprint }).IsUnique();
+            b.Property(m => m.Fingerprint).HasMaxLength(64);
+            b.Property(m => m.Name).HasMaxLength(100);
+            b.Property(m => m.OsInfo).HasMaxLength(200);
+        });
+
+        // LicenseHistory
+        builder.Entity<LicenseHistory>(b =>
+        {
+            b.Property(h => h.Action).HasConversion<string>().HasMaxLength(20);
+            b.Property(h => h.PerformedBy).HasMaxLength(100);
+            b.Property(h => h.Notes).HasMaxLength(500);
+        });
+
+        // ActivationLog
+        builder.Entity<ActivationLog>(b =>
+        {
+            b.Property(a => a.MachineFingerprint).HasMaxLength(64);
+            b.Property(a => a.Action).HasMaxLength(20);
+            b.Property(a => a.IpAddress).HasMaxLength(45);
+            b.Property(a => a.Message).HasMaxLength(500);
+        });
+
+        // ApiKey
+        builder.Entity<ApiKey>(b =>
+        {
+            b.HasIndex(a => a.KeyPrefix).IsUnique();
+            b.Property(a => a.KeyPrefix).HasMaxLength(10);
+            b.Property(a => a.Name).HasMaxLength(100);
+            b.Property(a => a.Scopes).HasMaxLength(200);
+            b.Property(a => a.CreatedBy).HasMaxLength(100);
+        });
+
+        // RenewalRequest
+        builder.Entity<RenewalRequest>(b =>
+        {
+            b.Property(r => r.Status).HasMaxLength(20);
+            b.Property(r => r.Notes).HasMaxLength(500);
+        });
+
+        // Global soft delete query filter for BaseEntity
+        foreach (var entityType in builder.Model.GetEntityTypes())
+        {
+            if (typeof(LicensingPortal.Domain.Common.BaseEntity).IsAssignableFrom(entityType.ClrType))
+            {
+                var method = typeof(ApplicationDbContext)
+                    .GetMethod(nameof(SetSoftDeleteFilter), System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!
+                    .MakeGenericMethod(entityType.ClrType);
+                method.Invoke(null, [builder]);
+            }
+        }
+    }
+
+    private static void SetSoftDeleteFilter<T>(ModelBuilder builder) where T : LicensingPortal.Domain.Common.BaseEntity
+    {
+        builder.Entity<T>().HasQueryFilter(e => !e.IsDeleted);
+    }
+}
