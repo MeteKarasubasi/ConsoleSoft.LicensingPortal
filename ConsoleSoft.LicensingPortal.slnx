@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LicensingPortal.Application/LicensingPortal.Application.csproj" />
+    <Project Path="src/LicensingPortal.Domain/LicensingPortal.Domain.csproj" />
+    <Project Path="src/LicensingPortal.Infrastructure/LicensingPortal.Infrastructure.csproj" />
+    <Project Path="src/LicensingPortal.Web/LicensingPortal.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LicensingPortal.Application.Tests/LicensingPortal.Application.Tests.csproj" />
+    <Project Path="tests/LicensingPortal.Domain.Tests/LicensingPortal.Domain.Tests.csproj" />
+    <Project Path="tests/LicensingPortal.Integration.Tests/LicensingPortal.Integration.Tests.csproj" />
+  </Folder>
+</Solution>
