@@ -1,0 +1,34 @@
+@model RenewalRequestCreateViewModel
+@{
+    ViewData["Title"] = "Yenileme Talebi Oluştur";
+}
+
+<h2>Yenileme Talebi Oluştur</h2>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="LicenseId" class="form-label"></label>
+        <select asp-for="LicenseId" asp-items="Model.Licenses" class="form-select"></select>
+        <span asp-validation-for="LicenseId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RequestedYears" class="form-label"></label>
+        <select asp-for="RequestedYears" class="form-select">
+            @for (int i = 1; i <= 5; i++)
+            {
+                <option value="@i">@i yıl</option>
+            }
+        </select>
+        <span asp-validation-for="RequestedYears" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Gönder</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

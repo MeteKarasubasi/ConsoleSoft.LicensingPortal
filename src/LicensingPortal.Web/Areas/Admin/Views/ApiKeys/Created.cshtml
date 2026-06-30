@@ -1,0 +1,73 @@
+@model ApiKeyCreatedViewModel
+@{
+    ViewData["Title"] = "API Anahtarı Oluşturuldu";
+}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">API ANAHTARLARI</span>
+        <h1>API anahtarı oluşturuldu</h1>
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+</div>
+
+<div class="alert alert-warning" role="alert">
+    <strong>Bu anahtar sadece bu ekranda gösterilir.</strong>
+    Sayfadan ayrılmadan önce GlassSoft yapılandırmanıza ekleyin veya güvenli bir kasaya kaydedin.
+</div>
+
+<section class="generated-key-panel" aria-labelledby="generated-key-title">
+    <div class="generated-key-header">
+        <div>
+            <h2 id="generated-key-title">@Model.Name</h2>
+            <p>Ön ek: <code>@Model.KeyPrefix</code> · Yetkiler: @Model.Scopes</p>
+        </div>
+        @if (Model.ExpiresAt.HasValue)
+        {
+            <span class="badge bg-info">Bitiş: @Model.ExpiresAt.Value.ToLocalTime().ToString("g")</span>
+        }
+        else
+        {
+            <span class="badge bg-success">Süresiz</span>
+        }
+    </div>
+
+    <label class="form-label" for="generatedApiKey">API anahtarı</label>
+    <div class="input-group generated-key-copy">
+        <input id="generatedApiKey" class="form-control generated-key-input" value="@Model.PlainTextKey" readonly />
+        <button id="copyGeneratedApiKey" class="btn btn-primary" type="button">Kopyala</button>
+    </div>
+    <div id="copyGeneratedApiKeyStatus" class="form-text" role="status" aria-live="polite">
+        GlassSoft tarafında kullanılacak değer tam olarak budur.
+    </div>
+</section>
+
+<div class="mt-4 d-flex gap-2">
+    <a asp-action="Create" class="btn btn-outline-primary">Yeni Anahtar Oluştur</a>
+    <a asp-action="Index" class="btn btn-secondary">API Anahtarlarına Dön</a>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const input = document.getElementById("generatedApiKey");
+            const button = document.getElementById("copyGeneratedApiKey");
+            const status = document.getElementById("copyGeneratedApiKeyStatus");
+
+            button.addEventListener("click", async function () {
+                input.focus();
+                input.select();
+                input.setSelectionRange(0, input.value.length);
+
+                try {
+                    await navigator.clipboard.writeText(input.value);
+                    status.textContent = "API anahtarı kopyalandı.";
+                    button.textContent = "Kopyalandı";
+                } catch {
+                    document.execCommand("copy");
+                    status.textContent = "API anahtarı seçildi. Kopyalanmadıysa Cmd+C ile kopyalayın.";
+                }
+            });
+        })();
+    </script>
+}

@@ -1,0 +1,24 @@
+@model Product
+@{
+    ViewData["Title"] = "Ürün Oluşturuldu";
+}
+
+<h2>Ürün Oluşturuldu</h2>
+
+<div class="alert alert-success">
+    <strong>@Model.Name</strong> (@Model.Code) ürünü başarıyla oluşturuldu.
+</div>
+
+<p>Yeni ürün için aşağıdaki adımları tamamlayabilirsiniz:</p>
+
+<div class="d-flex gap-3">
+    <a asp-area="Admin" asp-controller="LicensePolicies" asp-action="Create" asp-route-productId="@Model.Id" class="btn btn-primary">
+        Lisans Politikası Oluştur
+    </a>
+    <a asp-area="Admin" asp-controller="Features" asp-action="Create" asp-route-productId="@Model.Id" class="btn btn-primary">
+        Modül / Özellik Ekle
+    </a>
+    <a asp-action="Index" class="btn btn-secondary">
+        Ürünler Listesine Dön
+    </a>
+</div>

@@ -1,0 +1,62 @@
+@model ManageRoleUsersViewModel
+@{
+    ViewData["Title"] = $"Rol Kullanıcıları - {Model.RoleName}";
+}
+
+<h2><span class="text-primary">@Model.RoleName</span> Rolü Kullanıcıları</h2>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <h4>Role Dahil Olmayanlar</h4>
+        @if (Model.NonMembers.Any())
+        {
+            <form asp-action="ManageUsers" method="post">
+                <input type="hidden" name="id" value="@Model.RoleId" />
+                <input type="hidden" name="action" value="Add" />
+                <div class="list-group mb-3">
+                    @foreach (var user in Model.NonMembers)
+                    {
+                        <label class="list-group-item">
+                            <input type="checkbox" name="selectedUserIds" value="@user.Id" class="form-check-input me-2" />
+                            @user.FullName (@user.Email)
+                        </label>
+                    }
+                </div>
+                <button type="submit" class="btn btn-success">Role Ekle</button>
+            </form>
+        }
+        else
+        {
+            <p class="text-muted">Tüm kullanıcılar zaten bu rolde.</p>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <h4>Role Dahil Olanlar</h4>
+        @if (Model.Members.Any())
+        {
+            <form asp-action="ManageUsers" method="post">
+                <input type="hidden" name="id" value="@Model.RoleId" />
+                <input type="hidden" name="action" value="Remove" />
+                <div class="list-group mb-3">
+                    @foreach (var user in Model.Members)
+                    {
+                        <label class="list-group-item">
+                            <input type="checkbox" name="selectedUserIds" value="@user.Id" class="form-check-input me-2" />
+                            @user.FullName (@user.Email)
+                        </label>
+                    }
+                </div>
+                <button type="submit" class="btn btn-danger">Rolden Çıkar</button>
+            </form>
+        }
+        else
+        {
+            <p class="text-muted">Bu role atanmış kullanıcı yok.</p>
+        }
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Index" class="btn btn-secondary">Rollere Dön</a>
+</div>

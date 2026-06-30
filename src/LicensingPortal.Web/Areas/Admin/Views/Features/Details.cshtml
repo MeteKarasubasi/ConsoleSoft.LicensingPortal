@@ -1,0 +1,26 @@
+@model Feature
+@{
+    ViewData["Title"] = "Modül Detay";
+}
+
+<h2>Modül Detay</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">Ürün</dt>
+    <dd class="col-sm-9">@Model.Product?.Name</dd>
+
+    <dt class="col-sm-3">Kod</dt>
+    <dd class="col-sm-9">@Model.Code</dd>
+
+    <dt class="col-sm-3">Ad</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">Açıklama</dt>
+    <dd class="col-sm-9">@Model.Description</dd>
+
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@(Model.IsActive ? "Aktif" : "Pasif")</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+<a asp-action="Index" class="btn btn-secondary">Geri</a>

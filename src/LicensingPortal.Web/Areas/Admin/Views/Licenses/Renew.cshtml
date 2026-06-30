@@ -1,0 +1,34 @@
+@model LicenseRenewViewModel
+@{
+    ViewData["Title"] = "Lisans Yenile";
+    var license = ViewBag.License as License;
+    var policies = ViewBag.Policies as List<SelectListItem> ?? new List<SelectListItem>();
+}
+
+<h2>Lisans Yenile</h2>
+
+<div class="alert alert-info">
+    <strong>Lisans Key:</strong> <code>@license?.LicenseKey</code><br />
+    <strong>Mevcut Bitiş:</strong> @license?.ExpiresAtUtc.ToLocalTime().ToString("g")<br />
+    <strong>Mevcut Politika:</strong> @license?.LicensePolicy?.Name
+</div>
+
+<form asp-action="Renew" method="post">
+    <input type="hidden" asp-for="LicenseId" />
+    <div class="mb-3">
+        <label asp-for="LicensePolicyId" class="form-label">Hedef Politika</label>
+        <select asp-for="LicensePolicyId" asp-items="policies" class="form-select"></select>
+        <span asp-validation-for="LicensePolicyId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ExpiresAtUtc" class="form-label">Yeni Bitiş Tarihi (UTC)</label>
+        <input asp-for="ExpiresAtUtc" class="form-control" type="datetime-local" />
+        <span asp-validation-for="ExpiresAtUtc" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Yenile</button>
+    <a asp-action="Details" asp-route-id="@license?.Id" class="btn btn-secondary">İptal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

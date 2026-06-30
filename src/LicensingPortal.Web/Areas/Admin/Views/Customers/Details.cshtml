@@ -1,0 +1,56 @@
+@model Customer
+@{
+    ViewData["Title"] = "Müşteri Detay";
+}
+
+<h2>Müşteri Detay</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">Ad</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">Vergi No</dt>
+    <dd class="col-sm-9">@Model.TaxNumber</dd>
+
+    <dt class="col-sm-3">E-posta</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+
+    <dt class="col-sm-3">Telefon</dt>
+    <dd class="col-sm-9">@Model.Phone</dd>
+
+    <dt class="col-sm-3">Adres</dt>
+    <dd class="col-sm-9">@Model.Address</dd>
+
+    <dt class="col-sm-3">Şehir / Ülke</dt>
+    <dd class="col-sm-9">@Model.City / @Model.Country</dd>
+
+    <dt class="col-sm-3">Notlar</dt>
+    <dd class="col-sm-9">@Model.Notes</dd>
+
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@(Model.IsActive ? "Aktif" : "Pasif")</dd>
+</dl>
+
+<h4>Kurulumlar</h4>
+<table class="table table-sm table-bordered">
+    <thead>
+        <tr>
+            <th>Kurulum Adı</th>
+            <th>InstallationId</th>
+            <th>Ortam</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var installation in Model.Installations)
+        {
+            <tr>
+                <td>@installation.Name</td>
+                <td>@installation.InstallationId</td>
+                <td>@installation.Environment</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+<a asp-action="Index" class="btn btn-secondary">Geri</a>

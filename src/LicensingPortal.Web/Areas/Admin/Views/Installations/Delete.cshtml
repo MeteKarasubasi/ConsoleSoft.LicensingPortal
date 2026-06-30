@@ -1,0 +1,25 @@
+@model Installation
+@{
+    ViewData["Title"] = "Kurulum Sil";
+}
+
+<h2>Kurulum Sil</h2>
+
+<div class="alert alert-danger">
+    <strong>@Model.Name</strong> adlı kurulumu kalıcı olarak silmek istediğinize emin misiniz?
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">InstallationId</dt>
+    <dd class="col-sm-9">@Model.InstallationId</dd>
+    <dt class="col-sm-3">Ürün</dt>
+    <dd class="col-sm-9">@Model.Product?.Name</dd>
+    <dt class="col-sm-3">Müşteri</dt>
+    <dd class="col-sm-9">@Model.Customer?.Name</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

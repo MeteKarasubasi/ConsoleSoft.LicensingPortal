@@ -1,0 +1,66 @@
+@model LicensePolicy
+@{
+    ViewData["Title"] = "Yeni Lisans Politikası";
+    var products = ViewBag.Products as List<SelectListItem> ?? new List<SelectListItem>();
+    var types = ViewBag.Types as List<SelectListItem> ?? new List<SelectListItem>();
+    var features = ViewBag.Features as List<SelectListItem> ?? new List<SelectListItem>();
+}
+
+<h2>Yeni Lisans Politikası</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="ProductId" class="form-label">Ürün</label>
+        <select asp-for="ProductId" asp-items="products" class="form-select"></select>
+        <span asp-validation-for="ProductId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Ad</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Type" class="form-label">Tür</label>
+        <select asp-for="Type" asp-items="types" class="form-select"></select>
+        <span asp-validation-for="Type" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DefaultValidityDays" class="form-label">Varsayılan Geçerlilik (Gün)</label>
+        <input asp-for="DefaultValidityDays" class="form-control" type="number" min="1" />
+        <span asp-validation-for="DefaultValidityDays" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DefaultMaxUsers" class="form-label">Varsayılan Max Kullanıcı</label>
+        <input asp-for="DefaultMaxUsers" class="form-control" type="number" min="1" />
+        <span asp-validation-for="DefaultMaxUsers" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DefaultMaxMachines" class="form-label">Varsayılan Max Makine</label>
+        <input asp-for="DefaultMaxMachines" class="form-control" type="number" min="1" />
+        <span asp-validation-for="DefaultMaxMachines" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">İzin Verilen Modüller</label>
+        <select name="selectedFeatures" class="form-select" multiple="multiple" size="8">
+            @foreach (var feature in features)
+            {
+                <option value="@feature.Value">@feature.Text</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label">Açıklama</label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="mb-3 form-check">
+        <input asp-for="IsActive" class="form-check-input" />
+        <label asp-for="IsActive" class="form-check-label">Aktif</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,26 @@
+@model IEnumerable<ProductLicenseSummaryViewModel>
+@{
+    ViewData["Title"] = "Ürün Bazında Lisans Dağılımı";
+}
+
+<h2>Ürün Bazında Lisans Dağılımı</h2>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Ürün</th>
+            <th>Aktif Lisans</th>
+            <th>Toplam Lisans</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ProductName</td>
+                <td>@item.ActiveLicenseCount</td>
+                <td>@item.TotalLicenseCount</td>
+            </tr>
+        }
+    </tbody>
+</table>

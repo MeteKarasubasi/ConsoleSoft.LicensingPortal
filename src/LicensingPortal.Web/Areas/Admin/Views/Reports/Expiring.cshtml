@@ -1,0 +1,42 @@
+@model IEnumerable<License>
+@{
+    ViewData["Title"] = "Süresi Dolmak Üzere Olan Lisanslar";
+    var days = ViewBag.Days as int? ?? 30;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Süresi Dolmak Üzere Olan Lisanslar</h2>
+    <form method="get" class="row g-2">
+        <div class="col-auto">
+            <select name="days" class="form-select" onchange="this.form.submit()">
+                <option value="30" selected="@(days == 30 ? "selected" : null)">Son 30 gün</option>
+                <option value="15" selected="@(days == 15 ? "selected" : null)">Son 15 gün</option>
+                <option value="7" selected="@(days == 7 ? "selected" : null)">Son 7 gün</option>
+            </select>
+        </div>
+    </form>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Lisans Key</th>
+            <th>Müşteri</th>
+            <th>Kurulum</th>
+            <th>Politika</th>
+            <th>Bitiş</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><code>@item.LicenseKey</code></td>
+                <td>@item.Installation?.Customer?.Name</td>
+                <td>@item.Installation?.Name</td>
+                <td>@item.LicensePolicy?.Name</td>
+                <td>@item.ExpiresAtUtc.ToLocalTime().ToString("g")</td>
+            </tr>
+        }
+    </tbody>
+</table>

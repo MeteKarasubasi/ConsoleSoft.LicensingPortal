@@ -1,0 +1,16 @@
+@model IdentityRole
+@{
+    ViewData["Title"] = "Rol Düzenle";
+}
+
+<h2>Rol Düzenle</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label for="name" class="form-label">Rol Adı</label>
+        <input type="text" id="name" name="name" class="form-control" value="@Model.Name" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

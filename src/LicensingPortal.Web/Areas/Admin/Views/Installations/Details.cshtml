@@ -1,0 +1,56 @@
+@model Installation
+@{
+    ViewData["Title"] = "Kurulum Detay";
+}
+
+<h2>Kurulum Detay</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">Ad</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">InstallationId</dt>
+    <dd class="col-sm-9"><code>@Model.InstallationId</code></dd>
+
+    <dt class="col-sm-3">Ürün</dt>
+    <dd class="col-sm-9">@Model.Product?.Name</dd>
+
+    <dt class="col-sm-3">Müşteri</dt>
+    <dd class="col-sm-9">@Model.Customer?.Name</dd>
+
+    <dt class="col-sm-3">Ortam</dt>
+    <dd class="col-sm-9">@Model.Environment</dd>
+
+    <dt class="col-sm-3">Hardware Fingerprint</dt>
+    <dd class="col-sm-9">@Model.HardwareFingerprint</dd>
+
+    <dt class="col-sm-3">IP Adresi</dt>
+    <dd class="col-sm-9">@Model.IpAddress</dd>
+
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@(Model.IsActive ? "Aktif" : "Pasif")</dd>
+</dl>
+
+<h4>Lisanslar</h4>
+<table class="table table-sm table-bordered">
+    <thead>
+        <tr>
+            <th>Lisans Key</th>
+            <th>Durum</th>
+            <th>Bitiş Tarihi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var license in Model.Licenses)
+        {
+            <tr>
+                <td>@license.LicenseKey</td>
+                <td>@license.Status</td>
+                <td>@license.ExpiresAtUtc.ToLocalTime().ToString("g")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+<a asp-action="Index" class="btn btn-secondary">Geri</a>

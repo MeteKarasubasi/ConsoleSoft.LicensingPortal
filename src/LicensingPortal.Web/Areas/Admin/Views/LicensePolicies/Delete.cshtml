@@ -1,0 +1,14 @@
+@model LicensePolicy
+@{
+    ViewData["Title"] = "Politika Sil";
+}
+
+<h2>Politika Sil</h2>
+
+<p><strong>@Model.Product?.Name - @Model.Name</strong> politikasını silmek istediğinize emin misiniz? İlişkili lisanslar pasife alınacaktır.</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

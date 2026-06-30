@@ -128,6 +128,46 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                     b.ToTable("ApiKeys");
                 });
 
+            modelBuilder.Entity("LicensingPortal.Domain.Entities.AuditLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("DetailsJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EntityId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("EntityType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AuditLogs");
+                });
+
             modelBuilder.Entity("LicensingPortal.Domain.Entities.Customer", b =>
                 {
                     b.Property<int>("Id")
@@ -138,7 +178,8 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
 
                     b.Property<string>("Address")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("City")
                         .IsRequired()
@@ -153,12 +194,18 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
@@ -168,7 +215,8 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
 
                     b.Property<string>("Notes")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Phone")
                         .IsRequired()
@@ -280,6 +328,57 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                     b.ToTable("CustomerUsers");
                 });
 
+            modelBuilder.Entity("LicensingPortal.Domain.Entities.EmailTemplate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("EmailTemplates");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Body = "Sayın {CustomerName},<br/><br/>Lisansınız <strong>{LicenseKey}</strong> için son kullanma tarihi <strong>{ExpiresAtUtc}</strong> olarak görünmektedir. Yenileme işlemi için lütfen bizimle iletişime geçin.<br/><br/>Saygılarımızla,<br/>ConsoleSoft",
+                            IsActive = true,
+                            Name = "LicenseExpiring30Days",
+                            Subject = "Lisansınızın Süresi Dolmak Üzere - {LicenseKey}"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Body = "Sayın {CustomerName},<br/><br/>Lisansınız <strong>{LicenseKey}</strong> için son kullanma tarihi <strong>{ExpiresAtUtc}</strong> itibarıyla sona ermiştir. Erişiminizi sürdürmek için lütfen lisansınızı yenileyin.<br/><br/>Saygılarımızla,<br/>ConsoleSoft",
+                            IsActive = true,
+                            Name = "LicenseExpired",
+                            Subject = "Lisansınızın Süresi Doldu - {LicenseKey}"
+                        });
+                });
+
             modelBuilder.Entity("LicensingPortal.Domain.Entities.Feature", b =>
                 {
                     b.Property<int>("Id")
@@ -323,7 +422,7 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                         {
                             Id = 1,
                             Code = "Customers",
-                            CreatedAt = new DateTime(2026, 6, 27, 22, 26, 52, 883, DateTimeKind.Utc).AddTicks(460),
+                            CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "",
                             IsActive = true,
                             Name = "Müşteriler",
@@ -333,7 +432,7 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                         {
                             Id = 2,
                             Code = "Sales",
-                            CreatedAt = new DateTime(2026, 6, 27, 22, 26, 52, 883, DateTimeKind.Utc).AddTicks(1080),
+                            CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "",
                             IsActive = true,
                             Name = "Satış",
@@ -343,7 +442,7 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                         {
                             Id = 3,
                             Code = "Inventory",
-                            CreatedAt = new DateTime(2026, 6, 27, 22, 26, 52, 883, DateTimeKind.Utc).AddTicks(1080),
+                            CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "",
                             IsActive = true,
                             Name = "Stok ve Ürünler",
@@ -353,7 +452,7 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                         {
                             Id = 4,
                             Code = "Production",
-                            CreatedAt = new DateTime(2026, 6, 27, 22, 26, 52, 883, DateTimeKind.Utc).AddTicks(1080),
+                            CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "",
                             IsActive = true,
                             Name = "Üretim",
@@ -363,7 +462,7 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                         {
                             Id = 5,
                             Code = "Purchasing",
-                            CreatedAt = new DateTime(2026, 6, 27, 22, 26, 52, 883, DateTimeKind.Utc).AddTicks(1080),
+                            CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "",
                             IsActive = true,
                             Name = "Satın Alma",
@@ -373,7 +472,7 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                         {
                             Id = 6,
                             Code = "Accounting",
-                            CreatedAt = new DateTime(2026, 6, 27, 22, 26, 52, 883, DateTimeKind.Utc).AddTicks(1080),
+                            CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "",
                             IsActive = true,
                             Name = "Muhasebe",
@@ -383,7 +482,7 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                         {
                             Id = 7,
                             Code = "Reports",
-                            CreatedAt = new DateTime(2026, 6, 27, 22, 26, 52, 883, DateTimeKind.Utc).AddTicks(1080),
+                            CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "",
                             IsActive = true,
                             Name = "Raporlar",
@@ -393,7 +492,7 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                         {
                             Id = 8,
                             Code = "Administration",
-                            CreatedAt = new DateTime(2026, 6, 27, 22, 26, 52, 883, DateTimeKind.Utc).AddTicks(1080),
+                            CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "",
                             IsActive = true,
                             Name = "Yönetim",
@@ -646,7 +745,7 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                         {
                             Id = 1,
                             AllowedFeaturesJson = "[]",
-                            CreatedAt = new DateTime(2026, 6, 27, 22, 26, 52, 882, DateTimeKind.Utc).AddTicks(2340),
+                            CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             DefaultValidityDays = 365,
                             Description = "",
                             IsActive = true,
@@ -658,7 +757,7 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                         {
                             Id = 2,
                             AllowedFeaturesJson = "[]",
-                            CreatedAt = new DateTime(2026, 6, 27, 22, 26, 52, 882, DateTimeKind.Utc).AddTicks(3300),
+                            CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             DefaultValidityDays = 730,
                             Description = "",
                             IsActive = true,
@@ -670,7 +769,7 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                         {
                             Id = 3,
                             AllowedFeaturesJson = "[]",
-                            CreatedAt = new DateTime(2026, 6, 27, 22, 26, 52, 882, DateTimeKind.Utc).AddTicks(3300),
+                            CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             DefaultValidityDays = 1095,
                             Description = "",
                             IsActive = true,
@@ -682,7 +781,7 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                         {
                             Id = 4,
                             AllowedFeaturesJson = "[]",
-                            CreatedAt = new DateTime(2026, 6, 27, 22, 26, 52, 882, DateTimeKind.Utc).AddTicks(3300),
+                            CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             DefaultValidityDays = 1460,
                             Description = "",
                             IsActive = true,
@@ -694,7 +793,7 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                         {
                             Id = 5,
                             AllowedFeaturesJson = "[]",
-                            CreatedAt = new DateTime(2026, 6, 27, 22, 26, 52, 882, DateTimeKind.Utc).AddTicks(3310),
+                            CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             DefaultValidityDays = 1825,
                             Description = "",
                             IsActive = true,
@@ -888,7 +987,7 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                         {
                             Id = 1,
                             Code = "glassoft",
-                            CreatedAt = new DateTime(2026, 6, 27, 22, 26, 52, 880, DateTimeKind.Utc).AddTicks(1290),
+                            CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Cam sektörüne özel ERP yazılımı",
                             IsActive = true,
                             Name = "GlassSoft",
@@ -945,6 +1044,40 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                     b.HasIndex("LicenseId");
 
                     b.ToTable("RenewalRequests");
+                });
+
+            modelBuilder.Entity("LicensingPortal.Domain.Entities.WebhookSubscription", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Events")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Secret")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("WebhookSubscriptions");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -1129,13 +1262,13 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                     b.HasOne("LicensingPortal.Domain.Entities.Customer", "Customer")
                         .WithMany("Installations")
                         .HasForeignKey("CustomerId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("LicensingPortal.Domain.Entities.Product", "Product")
                         .WithMany("Installations")
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Customer");
@@ -1152,13 +1285,13 @@ namespace LicensingPortal.Infrastructure.Data.Migrations
                     b.HasOne("LicensingPortal.Domain.Entities.Installation", "Installation")
                         .WithMany("Licenses")
                         .HasForeignKey("InstallationId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("LicensingPortal.Domain.Entities.LicensePolicy", "LicensePolicy")
                         .WithMany("Licenses")
                         .HasForeignKey("LicensePolicyId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("LicensingPortal.Domain.Entities.Product", null)

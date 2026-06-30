@@ -1,0 +1,47 @@
+@model LicenseStep1ViewModel
+@{
+    ViewData["Title"] = "Yeni Lisans - Adım 1";
+}
+
+<h2>Yeni Lisans - Adım 1</h2>
+
+<form asp-action="CreateStep1" method="post">
+    <div class="mb-3">
+        <label asp-for="ProductId" class="form-label"></label>
+        <select asp-for="ProductId" asp-items="Model.Products" class="form-select">
+            <option value="">Seçiniz</option>
+        </select>
+        <span asp-validation-for="ProductId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CustomerId" class="form-label"></label>
+        <select asp-for="CustomerId" asp-items="Model.Customers" class="form-select">
+            <option value="">Seçiniz</option>
+        </select>
+        <span asp-validation-for="CustomerId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="InstallationId" class="form-label"></label>
+        <select asp-for="InstallationId" asp-items="Model.Installations" class="form-select">
+            <option value="">Seçiniz</option>
+        </select>
+        <span asp-validation-for="InstallationId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LicensePolicyId" class="form-label"></label>
+        <select asp-for="LicensePolicyId" asp-items="Model.LicensePolicies" class="form-select">
+            <option value="">Seçiniz</option>
+        </select>
+        <span asp-validation-for="LicensePolicyId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">İleri</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

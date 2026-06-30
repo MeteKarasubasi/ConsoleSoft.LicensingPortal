@@ -1,0 +1,43 @@
+@model ProductViewModel
+@{
+    ViewData["Title"] = "Yeni Ürün";
+}
+
+<h2>Yeni Ürün</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Code" class="form-label"></label>
+        <input asp-for="Code" class="form-control text-uppercase" />
+        <span asp-validation-for="Code" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="PublicKeyPem" class="form-label"></label>
+        <textarea asp-for="PublicKeyPem" class="form-control" rows="10"></textarea>
+        <span asp-validation-for="PublicKeyPem" class="text-danger"></span>
+        <div class="form-text">
+            Boş bırakılırsa otomatik olarak bir RSA anahtar çifti üretilir; ortak anahtar buraya yazılır.
+            Özel anahtar veritabanında saklanmaz, güvenli bir yerde saklanmalıdır.
+        </div>
+    </div>
+    <div class="mb-3 form-check">
+        <input asp-for="IsActive" class="form-check-input" />
+        <label asp-for="IsActive" class="form-check-label"></label>
+    </div>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

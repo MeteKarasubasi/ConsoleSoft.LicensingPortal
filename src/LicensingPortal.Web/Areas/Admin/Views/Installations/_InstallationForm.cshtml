@@ -1,0 +1,57 @@
+@model Installation
+@{
+    var customers = ViewBag.Customers as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
+    var products = ViewBag.Products as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
+}
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label">Kurulum adı</label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="InstallationId" class="form-label">Kurulum ID</label>
+    <input class="form-control" id="InstallationId" name="InstallationId" value="@Model?.InstallationId" placeholder="Boş bırakılırsa otomatik üretilir" />
+    <span asp-validation-for="InstallationId" class="text-danger"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="CustomerId" class="form-label">Müşteri</label>
+        <select asp-for="CustomerId" asp-items="customers" class="form-select">
+            <option value="">Seçiniz</option>
+        </select>
+        <span asp-validation-for="CustomerId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="ProductId" class="form-label">Ürün</label>
+        <select asp-for="ProductId" asp-items="products" class="form-select">
+            <option value="">Seçiniz</option>
+        </select>
+        <span asp-validation-for="ProductId" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <label asp-for="Environment" class="form-label">Ortam</label>
+        <input asp-for="Environment" class="form-control" />
+        <span asp-validation-for="Environment" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="HardwareFingerprint" class="form-label">Donanım izi</label>
+        <input asp-for="HardwareFingerprint" class="form-control" />
+        <span asp-validation-for="HardwareFingerprint" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="IpAddress" class="form-label">IP adresi</label>
+        <input asp-for="IpAddress" class="form-control" />
+        <span asp-validation-for="IpAddress" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="mb-3 form-check">
+    <input asp-for="IsActive" class="form-check-input" />
+    <label asp-for="IsActive" class="form-check-label">Aktif</label>
+</div>

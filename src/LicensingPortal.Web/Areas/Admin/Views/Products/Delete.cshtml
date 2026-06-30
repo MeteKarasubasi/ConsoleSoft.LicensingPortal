@@ -1,0 +1,36 @@
+@model Product
+@{
+    ViewData["Title"] = "Ürün Sil";
+    var hasActiveLicenses = ViewBag.HasActiveLicenses as bool? ?? false;
+}
+
+<h2>Ürün Sil</h2>
+
+<div class="alert alert-warning">
+    <strong>@Model.Name</strong> (@Model.Code) ürününü pasif duruma getirmek istediğinize emin misiniz?
+    Bu işlem ürünü veritabanından silmez, sadece <strong>IsActive = false</strong> olarak işaretler.
+</div>
+
+@if (hasActiveLicenses)
+{
+    <div class="alert alert-danger">
+        Bu ürüne ait aktif lisanslar bulunduğu için silme işlemi yapılamaz.
+    </div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Ad</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+    <dt class="col-sm-3">Kod</dt>
+    <dd class="col-sm-9"><code>@Model.Code</code></dd>
+    <dt class="col-sm-3">Açıklama</dt>
+    <dd class="col-sm-9">@Model.Description</dd>
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@(Model.IsActive ? "Aktif" : "Pasif")</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger" disabled="@(hasActiveLicenses ? "disabled" : null)">Pasif Yap</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

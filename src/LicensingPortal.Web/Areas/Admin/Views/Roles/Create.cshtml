@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Yeni Rol";
+}
+
+<h2>Yeni Rol</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label for="name" class="form-label">Rol Adı</label>
+        <input type="text" id="name" name="name" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Oluştur</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

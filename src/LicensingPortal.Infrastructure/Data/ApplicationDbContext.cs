@@ -30,6 +30,11 @@ public class ApplicationDbContext : IdentityDbContext<PortalUser>
     // Security
     public DbSet<ApiKey> ApiKeys => Set<ApiKey>();
 
+    // Audit & Notifications
+    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
+    public DbSet<EmailTemplate> EmailTemplates => Set<EmailTemplate>();
+    public DbSet<WebhookSubscription> WebhookSubscriptions => Set<WebhookSubscription>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -51,7 +56,8 @@ public class ApplicationDbContext : IdentityDbContext<PortalUser>
                     Code = "glassoft",
                     Description = "Cam sektörüne özel ERP yazılımı",
                     PublicKeyPem = "",
-                    IsActive = true
+                    IsActive = true,
+                    CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, DateTimeKind.Utc)
                 });
         });
 
@@ -62,11 +68,11 @@ public class ApplicationDbContext : IdentityDbContext<PortalUser>
             b.Property(p => p.Name).HasMaxLength(100);
             b.Property(p => p.AllowedFeaturesJson).HasColumnType("nvarchar(max)");
             b.HasData(
-                new LicensePolicy { Id = 1, ProductId = 1, Name = "Annual-1Year", Type = LicenseType.Subscription, DefaultValidityDays = 365, AllowedFeaturesJson = "[]" },
-                new LicensePolicy { Id = 2, ProductId = 1, Name = "Annual-2Year", Type = LicenseType.Subscription, DefaultValidityDays = 730, AllowedFeaturesJson = "[]" },
-                new LicensePolicy { Id = 3, ProductId = 1, Name = "Annual-3Year", Type = LicenseType.Subscription, DefaultValidityDays = 1095, AllowedFeaturesJson = "[]" },
-                new LicensePolicy { Id = 4, ProductId = 1, Name = "Annual-4Year", Type = LicenseType.Subscription, DefaultValidityDays = 1460, AllowedFeaturesJson = "[]" },
-                new LicensePolicy { Id = 5, ProductId = 1, Name = "Annual-5Year", Type = LicenseType.Subscription, DefaultValidityDays = 1825, AllowedFeaturesJson = "[]" });
+                new LicensePolicy { Id = 1, ProductId = 1, Name = "Annual-1Year", Type = LicenseType.Subscription, DefaultValidityDays = 365, AllowedFeaturesJson = "[]", CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, DateTimeKind.Utc) },
+                new LicensePolicy { Id = 2, ProductId = 1, Name = "Annual-2Year", Type = LicenseType.Subscription, DefaultValidityDays = 730, AllowedFeaturesJson = "[]", CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, DateTimeKind.Utc) },
+                new LicensePolicy { Id = 3, ProductId = 1, Name = "Annual-3Year", Type = LicenseType.Subscription, DefaultValidityDays = 1095, AllowedFeaturesJson = "[]", CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, DateTimeKind.Utc) },
+                new LicensePolicy { Id = 4, ProductId = 1, Name = "Annual-4Year", Type = LicenseType.Subscription, DefaultValidityDays = 1460, AllowedFeaturesJson = "[]", CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, DateTimeKind.Utc) },
+                new LicensePolicy { Id = 5, ProductId = 1, Name = "Annual-5Year", Type = LicenseType.Subscription, DefaultValidityDays = 1825, AllowedFeaturesJson = "[]", CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, DateTimeKind.Utc) });
         });
 
         // Feature
@@ -76,14 +82,14 @@ public class ApplicationDbContext : IdentityDbContext<PortalUser>
             b.Property(f => f.Code).HasMaxLength(50);
             b.Property(f => f.Name).HasMaxLength(100);
             b.HasData(
-                new Feature { Id = 1, ProductId = 1, Code = "Customers", Name = "Müşteriler" },
-                new Feature { Id = 2, ProductId = 1, Code = "Sales", Name = "Satış" },
-                new Feature { Id = 3, ProductId = 1, Code = "Inventory", Name = "Stok ve Ürünler" },
-                new Feature { Id = 4, ProductId = 1, Code = "Production", Name = "Üretim" },
-                new Feature { Id = 5, ProductId = 1, Code = "Purchasing", Name = "Satın Alma" },
-                new Feature { Id = 6, ProductId = 1, Code = "Accounting", Name = "Muhasebe" },
-                new Feature { Id = 7, ProductId = 1, Code = "Reports", Name = "Raporlar" },
-                new Feature { Id = 8, ProductId = 1, Code = "Administration", Name = "Yönetim" });
+                new Feature { Id = 1, ProductId = 1, Code = "Customers", Name = "Müşteriler", CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, DateTimeKind.Utc) },
+                new Feature { Id = 2, ProductId = 1, Code = "Sales", Name = "Satış", CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, DateTimeKind.Utc) },
+                new Feature { Id = 3, ProductId = 1, Code = "Inventory", Name = "Stok ve Ürünler", CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, DateTimeKind.Utc) },
+                new Feature { Id = 4, ProductId = 1, Code = "Production", Name = "Üretim", CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, DateTimeKind.Utc) },
+                new Feature { Id = 5, ProductId = 1, Code = "Purchasing", Name = "Satın Alma", CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, DateTimeKind.Utc) },
+                new Feature { Id = 6, ProductId = 1, Code = "Accounting", Name = "Muhasebe", CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, DateTimeKind.Utc) },
+                new Feature { Id = 7, ProductId = 1, Code = "Reports", Name = "Raporlar", CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, DateTimeKind.Utc) },
+                new Feature { Id = 8, ProductId = 1, Code = "Administration", Name = "Yönetim", CreatedAt = new DateTime(2026, 6, 28, 0, 0, 0, DateTimeKind.Utc) });
         });
 
         // Customer
@@ -94,9 +100,13 @@ public class ApplicationDbContext : IdentityDbContext<PortalUser>
             b.Property(c => c.Name).HasMaxLength(150);
             b.Property(c => c.Email).HasMaxLength(100);
             b.Property(c => c.Phone).HasMaxLength(30);
+            b.Property(c => c.Address).HasMaxLength(500);
             b.Property(c => c.City).HasMaxLength(50);
             b.Property(c => c.Country).HasMaxLength(50);
+            b.Property(c => c.Notes).HasMaxLength(500);
+            b.HasQueryFilter(c => !c.IsDeleted);
         });
+
 
         // CustomerContact
         builder.Entity<CustomerContact>(b =>
@@ -104,6 +114,7 @@ public class ApplicationDbContext : IdentityDbContext<PortalUser>
             b.Property(c => c.Email).HasMaxLength(100);
             b.Property(c => c.Phone).HasMaxLength(30);
             b.Property(c => c.Title).HasMaxLength(50);
+            b.HasQueryFilter(c => !c.Customer.IsDeleted);
         });
 
         // CustomerUser
@@ -113,6 +124,7 @@ public class ApplicationDbContext : IdentityDbContext<PortalUser>
             b.Property(c => c.Email).HasMaxLength(100);
             b.Property(c => c.FirstName).HasMaxLength(50);
             b.Property(c => c.LastName).HasMaxLength(50);
+            b.HasQueryFilter(c => !c.Customer.IsDeleted);
         });
 
         // Installation
@@ -124,6 +136,18 @@ public class ApplicationDbContext : IdentityDbContext<PortalUser>
             b.Property(i => i.Environment).HasMaxLength(20);
             b.Property(i => i.HardwareFingerprint).HasMaxLength(64);
             b.Property(i => i.IpAddress).HasMaxLength(45);
+
+            b.HasOne(i => i.Product)
+                .WithMany(p => p.Installations)
+                .HasForeignKey(i => i.ProductId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            b.HasOne(i => i.Customer)
+                .WithMany(c => c.Installations)
+                .HasForeignKey(i => i.CustomerId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            b.HasQueryFilter(i => !i.Customer.IsDeleted);
         });
 
         // License
@@ -135,6 +159,16 @@ public class ApplicationDbContext : IdentityDbContext<PortalUser>
             b.Property(l => l.LicenseFileJson).HasColumnType("nvarchar(max)");
             b.Property(l => l.Status).HasConversion<string>().HasMaxLength(20);
             b.Property(l => l.Notes).HasMaxLength(500);
+
+            b.HasOne(l => l.Installation)
+                .WithMany(i => i.Licenses)
+                .HasForeignKey(l => l.InstallationId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            b.HasOne(l => l.LicensePolicy)
+                .WithMany(p => p.Licenses)
+                .HasForeignKey(l => l.LicensePolicyId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
 
         // Machine
@@ -178,6 +212,50 @@ public class ApplicationDbContext : IdentityDbContext<PortalUser>
         {
             b.Property(r => r.Status).HasMaxLength(20);
             b.Property(r => r.Notes).HasMaxLength(500);
+        });
+
+        // AuditLog
+        builder.Entity<AuditLog>(b =>
+        {
+            b.Property(a => a.EntityType).HasMaxLength(50);
+            b.Property(a => a.EntityId).HasMaxLength(50);
+            b.Property(a => a.Action).HasMaxLength(20);
+            b.Property(a => a.UserName).HasMaxLength(100);
+            b.Property(a => a.DetailsJson).HasColumnType("nvarchar(max)");
+        });
+
+        // EmailTemplate
+        builder.Entity<EmailTemplate>(b =>
+        {
+            b.Property(e => e.Name).HasMaxLength(100);
+            b.Property(e => e.Subject).HasMaxLength(200);
+            b.Property(e => e.Body).HasColumnType("nvarchar(max)");
+            b.HasIndex(e => e.Name).IsUnique();
+            b.HasData(
+                new EmailTemplate
+                {
+                    Id = 1,
+                    Name = "LicenseExpiring30Days",
+                    Subject = "Lisansınızın Süresi Dolmak Üzere - {LicenseKey}",
+                    Body = "Sayın {CustomerName},<br/><br/>Lisansınız <strong>{LicenseKey}</strong> için son kullanma tarihi <strong>{ExpiresAtUtc}</strong> olarak görünmektedir. Yenileme işlemi için lütfen bizimle iletişime geçin.<br/><br/>Saygılarımızla,<br/>ConsoleSoft",
+                    IsActive = true
+                },
+                new EmailTemplate
+                {
+                    Id = 2,
+                    Name = "LicenseExpired",
+                    Subject = "Lisansınızın Süresi Doldu - {LicenseKey}",
+                    Body = "Sayın {CustomerName},<br/><br/>Lisansınız <strong>{LicenseKey}</strong> için son kullanma tarihi <strong>{ExpiresAtUtc}</strong> itibarıyla sona ermiştir. Erişiminizi sürdürmek için lütfen lisansınızı yenileyin.<br/><br/>Saygılarımızla,<br/>ConsoleSoft",
+                    IsActive = true
+                });
+        });
+
+        // WebhookSubscription
+        builder.Entity<WebhookSubscription>(b =>
+        {
+            b.Property(w => w.Url).HasMaxLength(500);
+            b.Property(w => w.Events).HasMaxLength(500);
+            b.Property(w => w.Secret).HasMaxLength(200);
         });
 
         // Global soft delete query filter for BaseEntity

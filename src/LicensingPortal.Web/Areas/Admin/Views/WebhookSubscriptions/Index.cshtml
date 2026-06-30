@@ -1,0 +1,45 @@
+@model IEnumerable<WebhookSubscription>
+@{
+    ViewData["Title"] = "Webhook Abonelikleri";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Webhook Abonelikleri</h2>
+    <a asp-action="Create" class="btn btn-primary">Yeni Abonelik</a>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>URL</th>
+            <th>Olaylar</th>
+            <th>Oluşturma Tarihi</th>
+            <th>Durum</th>
+            <th style="width: 160px;"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Url</td>
+                <td>@item.Events</td>
+                <td>@item.CreatedAt.ToLocalTime().ToString("g")</td>
+                <td>
+                    @if (item.IsActive)
+                    {
+                        <span class="badge bg-success">Aktif</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Pasif</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

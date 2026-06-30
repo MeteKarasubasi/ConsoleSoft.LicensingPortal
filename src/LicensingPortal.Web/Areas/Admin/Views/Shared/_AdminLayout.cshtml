@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ConsoleSoft Lisans Portalı</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/LicensingPortal.Web.styles.css" asp-append-version="true" />
+</head>
+<body class="app-shell">
+    @{
+        var currentController = (ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty);
+        var currentAction = (ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty);
+        string IsActive(string controller, string? action = null)
+        {
+            var controllerMatches = string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase);
+            var actionMatches = action == null || string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase);
+            return controllerMatches && actionMatches ? " active" : string.Empty;
+        }
+
+        bool HasAnyRole(params string[] roles) => roles.Any(User.IsInRole);
+        var canAccessAdmin = HasAnyRole(AdminPolicyNames.Admin, AdminPolicyNames.Operator, AdminPolicyNames.Support, AdminPolicyNames.Auditor);
+        var canManageLicenses = HasAnyRole(AdminPolicyNames.Admin, AdminPolicyNames.Operator, AdminPolicyNames.Support);
+        var canManageProducts = HasAnyRole(AdminPolicyNames.Admin, AdminPolicyNames.Operator);
+        var canManageSecurity = User.IsInRole(AdminPolicyNames.Admin);
+        var canReadReports = canAccessAdmin;
+        var canReadAudit = HasAnyRole(AdminPolicyNames.Admin, AdminPolicyNames.Auditor);
+    }
+    <header class="app-topbar">
+        <div class="app-brand">
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="app-brand-link">
+                <span class="app-brand-mark">CS</span>
+                <span>
+                    <span class="app-brand-title">ConsoleSoft</span>
+                    <span class="app-brand-subtitle">Lisans Portalı</span>
+                </span>
+            </a>
+        </div>
+        <button class="navbar-toggler app-menu-button" type="button" data-bs-toggle="collapse" data-bs-target="#admin-sidebar" aria-controls="admin-sidebar" aria-expanded="false" aria-label="Menüyü aç/kapat">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="app-topbar-actions">
+            <a class="app-topbar-link" href="/">Başlangıç</a>
+            <span class="app-user">@User.Identity?.Name</span>
+            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="btn btn-sm btn-outline-light">Çıkış</button>
+            </form>
+        </div>
+    </header>
+
+    <div class="app-frame">
+        <nav id="admin-sidebar" class="app-sidebar collapse d-md-block">
+            <div class="app-sidebar-section">Operasyon</div>
+            @if (canAccessAdmin)
+            {
+                <a class="app-nav-link@(IsActive("Dashboard"))" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Genel Bakış</a>
+            }
+            @if (canManageLicenses)
+            {
+                <a class="app-nav-link@(IsActive("Customers"))" asp-area="Admin" asp-controller="Customers" asp-action="Index">Müşteriler</a>
+                <a class="app-nav-link@(IsActive("Installations"))" asp-area="Admin" asp-controller="Installations" asp-action="Index">Kurulumlar</a>
+                <a class="app-nav-link@(IsActive("Licenses"))" asp-area="Admin" asp-controller="Licenses" asp-action="Index">Lisanslar</a>
+                <a class="app-nav-link@(IsActive("RenewalRequests"))" asp-area="Admin" asp-controller="RenewalRequests" asp-action="Index">Yenileme Talepleri</a>
+                <a class="app-nav-link@(IsActive("Machines"))" asp-area="Admin" asp-controller="Machines" asp-action="Index">Cihazlar</a>
+            }
+
+            @if (canManageProducts)
+            {
+                <div class="app-sidebar-section">Ürün Yönetimi</div>
+                <a class="app-nav-link@(IsActive("Products"))" asp-area="Admin" asp-controller="Products" asp-action="Index">Ürünler</a>
+                <a class="app-nav-link@(IsActive("LicensePolicies"))" asp-area="Admin" asp-controller="LicensePolicies" asp-action="Index">Lisans Politikaları</a>
+                <a class="app-nav-link@(IsActive("Features"))" asp-area="Admin" asp-controller="Features" asp-action="Index">Modüller</a>
+            }
+
+            <div class="app-sidebar-section">İzleme ve Güvenlik</div>
+            @if (canReadReports)
+            {
+                <a class="app-nav-link@(IsActive("Reports"))" asp-area="Admin" asp-controller="Reports" asp-action="Index">Raporlar</a>
+            }
+            @if (canReadAudit)
+            {
+                <a class="app-nav-link@(IsActive("AuditLogs"))" asp-area="Admin" asp-controller="AuditLogs" asp-action="Index">Denetim Kayıtları</a>
+            }
+            @if (canManageSecurity)
+            {
+                <a class="app-nav-link@(IsActive("ApiKeys"))" asp-area="Admin" asp-controller="ApiKeys" asp-action="Index">API Anahtarları</a>
+                <a class="app-nav-link@(IsActive("Roles"))" asp-area="Admin" asp-controller="Roles" asp-action="Index">Roller</a>
+                <a class="app-nav-link@(IsActive("WebhookSubscriptions"))" asp-area="Admin" asp-controller="WebhookSubscriptions" asp-action="Index">Webhook Abonelikleri</a>
+            }
+        </nav>
+
+        <main class="app-content" role="main">
+            <div class="content-header">
+                <div>
+                    <div class="content-kicker">Yönetim Paneli</div>
+                    <h1>@ViewData["Title"]</h1>
+                </div>
+            </div>
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

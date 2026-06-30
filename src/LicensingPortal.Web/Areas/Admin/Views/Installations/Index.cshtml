@@ -1,0 +1,41 @@
+@model IEnumerable<Installation>
+@{
+    ViewData["Title"] = "Kurulumlar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Kurulumlar</h2>
+    <a asp-action="Create" class="btn btn-primary">Yeni Kurulum</a>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Ad</th>
+            <th>InstallationId</th>
+            <th>Ürün</th>
+            <th>Müşteri</th>
+            <th>Ortam</th>
+            <th>Durum</th>
+            <th style="width: 220px;"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.InstallationId</td>
+                <td>@item.Product?.Name</td>
+                <td>@item.Customer?.Name</td>
+                <td>@item.Environment</td>
+                <td>@(item.IsActive ? "Aktif" : "Pasif")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Detay</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

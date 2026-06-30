@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Müşteri Portalı</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/LicensingPortal.Web.styles.css" asp-append-version="true" />
+</head>
+<body class="app-shell portal-shell">
+    @{
+        var currentController = (ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty);
+        var currentAction = (ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty);
+        string IsActive(string controller, string? action = null)
+        {
+            var controllerMatches = string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase);
+            var actionMatches = action == null || string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase);
+            return controllerMatches && actionMatches ? " active" : string.Empty;
+        }
+    }
+    <header class="app-topbar">
+        <div class="app-brand">
+            <a asp-area="Portal" asp-controller="Licenses" asp-action="Index" class="app-brand-link">
+                <span class="app-brand-mark">CS</span>
+                <span>
+                    <span class="app-brand-title">ConsoleSoft</span>
+                    <span class="app-brand-subtitle">Müşteri Portalı</span>
+                </span>
+            </a>
+        </div>
+        <button class="navbar-toggler app-menu-button" type="button" data-bs-toggle="collapse" data-bs-target="#portal-sidebar" aria-controls="portal-sidebar" aria-expanded="false" aria-label="Menüyü aç/kapat">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="app-topbar-actions">
+            <a class="app-topbar-link" asp-area="" asp-controller="Account" asp-action="Login">Admin Paneli</a>
+            @if (!string.Equals(currentController, "Account", StringComparison.OrdinalIgnoreCase))
+            {
+                <span class="app-user">@User.Identity?.Name</span>
+            }
+            @if (User.Identity?.IsAuthenticated == true && !string.Equals(currentController, "Account", StringComparison.OrdinalIgnoreCase))
+            {
+                <form asp-area="Portal" asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" class="btn btn-sm btn-outline-light">Çıkış</button>
+                </form>
+            }
+            else
+            {
+                <a class="btn btn-sm btn-outline-light" asp-area="Portal" asp-controller="Account" asp-action="Login">Giriş</a>
+            }
+        </div>
+    </header>
+
+    <div class="app-frame">
+        <nav id="portal-sidebar" class="app-sidebar collapse d-md-block">
+            <div class="app-sidebar-section">Hesabım</div>
+            <a class="app-nav-link@(IsActive("Licenses", "Index"))" asp-area="Portal" asp-controller="Licenses" asp-action="Index">Lisanslarım</a>
+            <a class="app-nav-link@(IsActive("Machines"))" asp-area="Portal" asp-controller="Machines" asp-action="Index">Cihazlarım</a>
+            <a class="app-nav-link@(IsActive("Licenses", "History"))" asp-area="Portal" asp-controller="Licenses" asp-action="History">Lisans Geçmişim</a>
+            <a class="app-nav-link@(IsActive("RenewalRequests"))" asp-area="Portal" asp-controller="RenewalRequests" asp-action="Index">Yenileme Taleplerim</a>
+        </nav>
+
+        <main class="app-content" role="main">
+            <div class="content-header">
+                <div>
+                    <div class="content-kicker">Müşteri Portalı</div>
+                    <h1>@ViewData["Title"]</h1>
+                </div>
+            </div>
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

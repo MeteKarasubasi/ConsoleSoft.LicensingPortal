@@ -1,0 +1,56 @@
+@model LicenseHistoryViewModel
+@{
+    ViewData["Title"] = "Geçmişim";
+}
+
+<h2>Geçmişim</h2>
+
+<h4 class="mt-4">Lisans İşlemleri</h4>
+<table class="table table-sm table-striped">
+    <thead>
+        <tr>
+            <th>Tarih</th>
+            <th>Lisans</th>
+            <th>İşlem</th>
+            <th>Kullanıcı</th>
+            <th>Notlar</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.LicenseHistories)
+        {
+            <tr>
+                <td>@item.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@item.License.LicenseKey</td>
+                <td>@item.Action</td>
+                <td>@item.PerformedBy</td>
+                <td>@item.Notes</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4 class="mt-4">Aktivasyon Logları</h4>
+<table class="table table-sm table-striped">
+    <thead>
+        <tr>
+            <th>Tarih</th>
+            <th>Lisans</th>
+            <th>İşlem</th>
+            <th>Başarılı</th>
+            <th>Mesaj</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ActivationLogs)
+        {
+            <tr>
+                <td>@item.Timestamp.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@item.License.LicenseKey</td>
+                <td>@item.Action</td>
+                <td>@(item.Success ? "Evet" : "Hayır")</td>
+                <td>@item.Message</td>
+            </tr>
+        }
+    </tbody>
+</table>

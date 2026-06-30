@@ -1,0 +1,30 @@
+@model IEnumerable<License>
+@{
+    ViewData["Title"] = "Süresi Dolmuş Lisanslar";
+}
+
+<h2>Süresi Dolmuş Lisanslar</h2>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Lisans Key</th>
+            <th>Müşteri</th>
+            <th>Kurulum</th>
+            <th>Politika</th>
+            <th>Bitiş</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><code>@item.LicenseKey</code></td>
+                <td>@item.Installation?.Customer?.Name</td>
+                <td>@item.Installation?.Name</td>
+                <td>@item.LicensePolicy?.Name</td>
+                <td>@item.ExpiresAtUtc.ToLocalTime().ToString("g")</td>
+            </tr>
+        }
+    </tbody>
+</table>

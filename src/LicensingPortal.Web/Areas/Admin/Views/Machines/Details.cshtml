@@ -1,0 +1,43 @@
+@model Machine
+@{
+    ViewData["Title"] = "Cihaz Detay";
+}
+
+<h2>Cihaz Detay</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">Lisans Key</dt>
+    <dd class="col-sm-9"><code>@Model.License?.LicenseKey</code></dd>
+
+    <dt class="col-sm-3">Müşteri</dt>
+    <dd class="col-sm-9">@Model.License?.Installation?.Customer?.Name</dd>
+
+    <dt class="col-sm-3">Kurulum</dt>
+    <dd class="col-sm-9">@Model.License?.Installation?.Name</dd>
+
+    <dt class="col-sm-3">Ad</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">Fingerprint</dt>
+    <dd class="col-sm-9">@Model.Fingerprint</dd>
+
+    <dt class="col-sm-3">OS</dt>
+    <dd class="col-sm-9">@Model.OsInfo</dd>
+
+    <dt class="col-sm-3">Aktivasyon</dt>
+    <dd class="col-sm-9">@Model.ActivatedAt.ToLocalTime().ToString("g")</dd>
+
+    <dt class="col-sm-3">Son Görülme</dt>
+    <dd class="col-sm-9">@(Model.LastSeenAt.HasValue ? Model.LastSeenAt.Value.ToLocalTime().ToString("g") : "-")</dd>
+
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@(Model.IsActive ? "Aktif" : "Pasif")</dd>
+</dl>
+
+@if (Model.IsActive)
+{
+    <form asp-action="Deactivate" asp-route-id="@Model.Id" method="post" class="d-inline" onsubmit="return confirm('Bu cihazı pasifleştirmek istediğinize emin misiniz?');">
+        <button type="submit" class="btn btn-warning">Pasifleştir</button>
+    </form>
+}
+<a asp-action="Index" class="btn btn-secondary">Geri</a>

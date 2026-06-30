@@ -1,10 +1,53 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Başlangıç";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="auth-split">
+    <div class="auth-hero">
+        <div class="auth-hero-inner">
+            <div class="auth-module-label">ConsoleSoft Licensing</div>
+            <div class="auth-logo-lockup">
+                <div class="auth-logo-symbol" aria-hidden="true"></div>
+                <div class="auth-product-name">CS<span>License Hub</span></div>
+            </div>
+            <div>
+                <div class="auth-hero-copy">
+                    <h1>Lisans ve cihaz yönetimi tek panelde.</h1>
+                    <p>Ürün lisansları, müşteri kurulumları, aktivasyon kayıtları, cihaz limitleri ve yenileme akışları için merkezi yönetim portalı.</p>
+                </div>
+                <div class="auth-meta">
+                    <span>RSA-3072</span>
+                    <span>SQL Server</span>
+                    <span>API Key</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="auth-form-panel">
+        <div class="auth-card p-4">
+            <div class="content-kicker">Erişim Noktaları</div>
+            <h1 class="mb-3">Operasyon merkezini açın.</h1>
+            <p class="text-muted mb-4">Admin yönetimi ve müşteri self-service portalı aynı lisans çekirdeğini kullanır.</p>
+            <div class="d-grid gap-3">
+                <a class="btn btn-primary btn-lg" href="/Account/Login">Admin Paneline Gir</a>
+                <a class="btn btn-outline-primary btn-lg" href="/Portal/Account/Login">Müşteri Portalı</a>
+            </div>
+            <div class="mt-4 pt-4 border-top">
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="fw-semibold">SQL Server</span>
+                    <span class="badge text-bg-success">Hazır</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="fw-semibold">RSA İmzalama</span>
+                    <span class="badge text-bg-primary">Secret</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="fw-semibold">Offline Lisans</span>
+                    <span class="badge text-bg-info">Aktif</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

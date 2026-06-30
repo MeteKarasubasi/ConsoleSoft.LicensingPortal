@@ -1,0 +1,16 @@
+@model Installation
+@{
+    ViewData["Title"] = "Yeni Kurulum";
+}
+
+<h2>Yeni Kurulum</h2>
+
+<form asp-action="Create" method="post">
+    <partial name="_InstallationForm" />
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

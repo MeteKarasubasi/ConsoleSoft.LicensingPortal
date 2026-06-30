@@ -24,6 +24,8 @@ Merkezi lisans yönetim paneli. Tüm ConsoleSoft ürünleri (GlassSoft, X, Y, Z)
 ## Dokümantasyon
 
 - [Geliştirme Roadmap'i](ROADMAP.md)
+- [Deployment Guide](docs/deployment.md)
+- [License Operations](docs/license-operations.md)
 
 ## Lisans
 

@@ -1,0 +1,14 @@
+@model Feature
+@{
+    ViewData["Title"] = "Modül Sil";
+}
+
+<h2>Modül Sil</h2>
+
+<p><strong>@Model.Code - @Model.Name</strong> modülünü silmek istediğinize emin misiniz?</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

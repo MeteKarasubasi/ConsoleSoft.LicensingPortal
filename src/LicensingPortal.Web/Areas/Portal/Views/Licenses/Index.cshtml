@@ -1,0 +1,39 @@
+@model List<License>
+@{
+    ViewData["Title"] = "Lisanslarım";
+}
+
+<h2>Lisanslarım</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Lisans Anahtarı</th>
+            <th>Ürün</th>
+            <th>Kurulum</th>
+            <th>Durum</th>
+            <th>Son Kullanma</th>
+            <th>Kalan Gün</th>
+            <th>Max Kullanıcı / Cihaz</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var daysRemaining = (item.ExpiresAtUtc - DateTime.UtcNow).Days;
+            <tr>
+                <td>@item.LicenseKey</td>
+                <td>@item.Installation.Product.Name</td>
+                <td>@item.Installation.Name</td>
+                <td>@item.Status</td>
+                <td>@item.ExpiresAtUtc.ToString("yyyy-MM-dd")</td>
+                <td>@daysRemaining</td>
+                <td>@item.MaxUsers / @item.MaxMachines</td>
+                <td>
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@item.Id">Detay</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

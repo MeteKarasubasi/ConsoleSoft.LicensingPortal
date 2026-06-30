@@ -1,0 +1,57 @@
+@model WebhookSubscriptionEditViewModel
+@{
+    ViewData["Title"] = "Webhook Aboneliği Düzenle";
+}
+
+<h2>Webhook Aboneliği Düzenle</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="Url" class="form-label"></label>
+        <input asp-for="Url" class="form-control" />
+        <span asp-validation-for="Url" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="SelectedEvents" class="form-label">Olaylar</label>
+        <div class="row g-2">
+            @foreach (var webhookEvent in WebhookSubscriptionEditViewModel.AvailableEvents)
+            {
+                var checkboxId = $"event-{webhookEvent.Value.Replace(".", "-").Replace("*", "all")}";
+                var isChecked = Model.SelectedEvents.Contains(webhookEvent.Value, StringComparer.OrdinalIgnoreCase);
+                <div class="col-md-6">
+                    <label class="scope-option" for="@checkboxId">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="@checkboxId"
+                            name="SelectedEvents"
+                            value="@webhookEvent.Value"
+                            checked="@isChecked" />
+                        <span>
+                            <strong>@webhookEvent.Label</strong>
+                            <small>@webhookEvent.Value</small>
+                            <em>@webhookEvent.Description</em>
+                        </span>
+                    </label>
+                </div>
+            }
+        </div>
+        <span asp-validation-for="SelectedEvents" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Secret" class="form-label"></label>
+        <input asp-for="Secret" class="form-control" />
+        <span asp-validation-for="Secret" class="text-danger"></span>
+    </div>
+    <div class="mb-3 form-check">
+        <input asp-for="IsActive" class="form-check-input" />
+        <label asp-for="IsActive" class="form-check-label"></label>
+    </div>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

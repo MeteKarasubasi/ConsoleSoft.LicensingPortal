@@ -31,3 +31,4 @@ secrets.json
 [Bb]uild/
 [Aa]rtifacts/
 [Pp]ackages/
+*.bak

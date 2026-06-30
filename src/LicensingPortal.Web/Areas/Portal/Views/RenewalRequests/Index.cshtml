@@ -1,0 +1,32 @@
+@model List<RenewalRequest>
+@{
+    ViewData["Title"] = "Yenileme Taleplerim";
+}
+
+<h2>Yenileme Taleplerim</h2>
+
+<a class="btn btn-primary mb-3" asp-action="Create">Yeni Talep Oluştur</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Lisans</th>
+            <th>Talep Edilen Yıl</th>
+            <th>Durum</th>
+            <th>Talep Tarihi</th>
+            <th>Notlar</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.License.LicenseKey</td>
+                <td>@item.RequestedYears</td>
+                <td>@item.Status</td>
+                <td>@item.CreatedAt.ToString("yyyy-MM-dd")</td>
+                <td>@item.Notes</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,39 @@
+@model List<Machine>
+@{
+    ViewData["Title"] = "Cihazlarım";
+}
+
+<h2>Cihazlarım</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Cihaz</th>
+            <th>İşletim Sistemi</th>
+            <th>Aktivasyon</th>
+            <th>Son Görülme</th>
+            <th>Durum</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.OsInfo</td>
+                <td>@item.ActivatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@item.LastSeenAt?.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@(item.IsActive ? "Aktif" : "Pasif")</td>
+                <td>
+                    @if (item.IsActive)
+                    {
+                        <form asp-action="Deactivate" asp-route-id="@item.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Pasifleştir</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

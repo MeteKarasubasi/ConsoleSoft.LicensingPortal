@@ -1,0 +1,50 @@
+@model License
+@{
+    ViewData["Title"] = "Lisans Detayı";
+    var modules = System.Text.Json.JsonSerializer.Deserialize<List<string>>(Model.ModulesJson) ?? new List<string>();
+}
+
+<h2>@Model.LicenseKey</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">Ürün</dt>
+    <dd class="col-sm-9">@Model.Installation.Product.Name</dd>
+
+    <dt class="col-sm-3">Kurulum</dt>
+    <dd class="col-sm-9">@Model.Installation.Name</dd>
+
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@Model.Status</dd>
+
+    <dt class="col-sm-3">Başlangıç</dt>
+    <dd class="col-sm-9">@Model.IssuedAtUtc.ToString("yyyy-MM-dd")</dd>
+
+    <dt class="col-sm-3">Bitiş</dt>
+    <dd class="col-sm-9">@Model.ExpiresAtUtc.ToString("yyyy-MM-dd")</dd>
+
+    <dt class="col-sm-3">Lisans Politikası</dt>
+    <dd class="col-sm-9">@Model.LicensePolicy.Name</dd>
+
+    <dt class="col-sm-3">Max Kullanıcı / Cihaz</dt>
+    <dd class="col-sm-9">@Model.MaxUsers / @Model.MaxMachines</dd>
+
+    <dt class="col-sm-3">Aktif Cihaz Sayısı</dt>
+    <dd class="col-sm-9">@Model.Machines.Count(m => m.IsActive)</dd>
+</dl>
+
+<h4>Modüller</h4>
+@if (modules.Any())
+{
+    <ul>
+        @foreach (var module in modules)
+        {
+            <li>@module</li>
+        }
+    </ul>
+}
+else
+{
+    <p class="text-muted">Tanımlı modül bulunmamaktadır.</p>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Geri</a>

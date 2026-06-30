@@ -1,0 +1,92 @@
+@model License
+@{
+    ViewData["Title"] = "Lisans Detay";
+    var modules = System.Text.Json.JsonSerializer.Deserialize<List<string>>(Model.ModulesJson) ?? new List<string>();
+}
+
+<h2>Lisans Detay</h2>
+
+<div class="mb-3">
+    <a asp-action="Renew" asp-route-id="@Model.Id" class="btn btn-success">Yenile</a>
+    @if (Model.Status != LicensingPortal.Domain.Enums.LicenseStatus.Revoked)
+    {
+        <form asp-action="Revoke" asp-route-id="@Model.Id" method="post" class="d-inline" onsubmit="return confirm('Bu lisansı iptal etmek istediğinize emin misiniz?');">
+            <button type="submit" class="btn btn-danger">İptal Et</button>
+        </form>
+    }
+    @if (Model.Status == LicensingPortal.Domain.Enums.LicenseStatus.Suspended)
+    {
+        <form asp-action="Reactivate" asp-route-id="@Model.Id" method="post" class="d-inline">
+            <button type="submit" class="btn btn-success">Aktifleştir</button>
+        </form>
+    }
+    else if (Model.Status == LicensingPortal.Domain.Enums.LicenseStatus.Active)
+    {
+        <form asp-action="Suspend" asp-route-id="@Model.Id" method="post" class="d-inline" onsubmit="return confirm('Bu lisansı askıya almak istediğinize emin misiniz?');">
+            <button type="submit" class="btn btn-warning">Askıya Al</button>
+        </form>
+    }
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Lisans Key</dt>
+    <dd class="col-sm-9"><code>@Model.LicenseKey</code></dd>
+
+    <dt class="col-sm-3">Müşteri</dt>
+    <dd class="col-sm-9">@Model.Installation?.Customer?.Name</dd>
+
+    <dt class="col-sm-3">Kurulum</dt>
+    <dd class="col-sm-9">@Model.Installation?.Name</dd>
+
+    <dt class="col-sm-3">Politika</dt>
+    <dd class="col-sm-9">@Model.LicensePolicy?.Name</dd>
+
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@Model.Status</dd>
+
+    <dt class="col-sm-3">Veriliş Tarihi</dt>
+    <dd class="col-sm-9">@Model.IssuedAtUtc.ToLocalTime().ToString("g")</dd>
+
+    <dt class="col-sm-3">Bitiş Tarihi</dt>
+    <dd class="col-sm-9">@Model.ExpiresAtUtc.ToLocalTime().ToString("g")</dd>
+
+    <dt class="col-sm-3">Maksimum Kullanıcı</dt>
+    <dd class="col-sm-9">@Model.MaxUsers</dd>
+
+    <dt class="col-sm-3">Maksimum Makine</dt>
+    <dd class="col-sm-9">@Model.MaxMachines</dd>
+
+    <dt class="col-sm-3">Modüller</dt>
+    <dd class="col-sm-9">@string.Join(", ", modules)</dd>
+
+    <dt class="col-sm-3">Notlar</dt>
+    <dd class="col-sm-9">@Model.Notes</dd>
+</dl>
+
+<h4>Makineler</h4>
+<a asp-area="Admin" asp-controller="Machines" asp-action="Index" asp-route-licenseId="@Model.Id" class="btn btn-sm btn-outline-primary mb-2">Tüm Cihazları Gör</a>
+<table class="table table-sm table-bordered">
+    <thead>
+        <tr>
+            <th>Ad</th>
+            <th>Fingerprint</th>
+            <th>OS</th>
+            <th>Aktivasyon</th>
+            <th>Durum</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var machine in Model.Machines)
+        {
+            <tr>
+                <td>@machine.Name</td>
+                <td>@machine.Fingerprint</td>
+                <td>@machine.OsInfo</td>
+                <td>@machine.ActivatedAt.ToLocalTime().ToString("g")</td>
+                <td>@(machine.IsActive ? "Aktif" : "Pasif")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Geri</a>

@@ -1,0 +1,55 @@
+@model LicenseStep2ViewModel
+@{
+    ViewData["Title"] = "Yeni Lisans - Adım 2";
+}
+
+<h2>Yeni Lisans - Adım 2</h2>
+
+<form asp-action="CreateStep2" method="post">
+    <input type="hidden" asp-for="ProductId" />
+    <input type="hidden" asp-for="CustomerId" />
+    <input type="hidden" asp-for="InstallationId" />
+    <input type="hidden" asp-for="LicensePolicyId" />
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="MaxUsers" class="form-label"></label>
+            <input asp-for="MaxUsers" class="form-control" />
+            <span asp-validation-for="MaxUsers" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="MaxMachines" class="form-label"></label>
+            <input asp-for="MaxMachines" class="form-control" />
+            <span asp-validation-for="MaxMachines" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Aktif Modüller</label>
+        <div class="row">
+            @foreach (var feature in Model.AvailableFeatures)
+            {
+                <div class="col-md-4">
+                    <div class="form-check">
+                        <input type="checkbox" name="SelectedModules" value="@feature.Code"
+                               class="form-check-input" @(Model.SelectedModules.Contains(feature.Code) ? "checked" : "") />
+                        <label class="form-check-label">@feature.Name (@feature.Code)</label>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Oluştur</button>
+    <a asp-action="CreateStep1" class="btn btn-secondary">Geri</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
